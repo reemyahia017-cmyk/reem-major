@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي اختيار التخصص الجامعي</title>
+    <title>اختبار اختيار التخصص الجامعي</title>
 
     <style>
         body {
@@ -11,62 +11,127 @@
             background: #f5f7fa;
             margin: 0;
             padding: 0;
-            text-align: center;
         }
-
-        header {
-            background: linear-gradient(135deg, #00c3ff, #0066ff);
-            color: white;
-            padding: 40px 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
         .container {
-            margin: 40px auto;
             width: 90%;
-            max-width: 600px;
+            max-width: 650px;
+            margin: 40px auto;
             background: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background: #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+        }
         button {
-            background: #008bff;
-            color: white;
-            padding: 15px 25px;
-            font-size: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
             border: none;
+            color: white;
+            font-size: 18px;
             border-radius: 10px;
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 10px;
         }
-
         button:hover {
-            background: #006fd1;
+            background: #2980b9;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #dff9fb;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            display: none;
         }
     </style>
 </head>
 
 <body>
 
-    <header>تحدي اختيار التخصص الجامعي</header>
+<div class="container">
+    <h1>✨ اختبار اختيار التخصص الجامعي ✨</h1>
 
-    <div class="container">
-        <p style="font-size: 20px; line-height: 1.8;">
-            اكتشف التخصص الجامعي الأنسب لك من خلال هذا التحدي الذكي!  
-            أجب عن الأسئلة واحصل على اقتراحات دقيقة تناسب ميولك.
-        </p>
+    <div id="questions">
 
-        <button onclick="startTest()">ابدأ التحدي الآن</button>
+        <div class="question">
+            <h3>1- أي نوع من المهام تستمتعين به أكثر؟</h3>
+            <label><input type="radio" name="q1" value="science"> التحليل – الأرقام – التجارب</label>
+            <label><input type="radio" name="q1" value="business"> التخطيط – الإدارة – التنظيم</label>
+            <label><input type="radio" name="q1" value="art"> التصميم – الإبداع – الرسم</label>
+            <label><input type="radio" name="q1" value="social"> التفاعل – التعليم – مساعدة الآخرين</label>
+        </div>
+
+        <div class="question">
+            <h3>2- ماذا يصفك أكثر أثناء العمل؟</h3>
+            <label><input type="radio" name="q2" value="science"> دقيقة وتحبين المنطق</label>
+            <label><input type="radio" name="q2" value="business"> قيادية وتحبين التنظيم</label>
+            <label><input type="radio" name="q2" value="art"> مبدعة وتحبين الألوان</label>
+            <label><input type="radio" name="q2" value="social"> اجتماعية وتحبين التواصل</label>
+        </div>
+
+        <div class="question">
+            <h3>3- أي بيئة دراسية تناسبك؟</h3>
+            <label><input type="radio" name="q3" value="science"> معامل – مختبرات – حسابات</label>
+            <label><input type="radio" name="q3" value="business"> مشاريع – عروض – اجتماعات</label>
+            <label><input type="radio" name="q3" value="art"> ورش عمل – برامج تصميم – إنتاج</label>
+            <label><input type="radio" name="q3" value="social"> مدارس – استعانة – تدريب</label>
+        </div>
+
     </div>
 
-    <script>
-        function startTest() {
-            alert("سيتم إضافة أسئلة الذكاء الاصطناعي هنا لاحقًا 💙");
-        }
-    </script>
+    <button onclick="showResult()">عرض التخصص المناسب</button>
+
+    <div class="result-box" id="result"></div>
+</div>
+
+<script>
+function showResult() {
+    let answers = [];
+    for (let i = 1; i <= 3; i++) {
+        let q = document.querySelector(`input[name="q${i}"]:checked`);
+        if (q) answers.push(q.value);
+    }
+
+    if (answers.length < 3) {
+        alert("❗ يرجى الإجابة على جميع الأسئلة قبل عرض النتيجة.");
+        return;
+    }
+
+    let counts = { science: 0, business: 0, art: 0, social: 0 };
+    answers.forEach(a => counts[a]++);
+
+    let result = Object.keys(counts).reduce((a, b) =>
+        counts[a] > counts[b] ? a : b
+    );
+
+    let major = "";
+
+    if (result === "science") major = "🔬 مسار العلوم: مثل الطب – المختبرات – التمريض – الهندسة – الحاسب";
+    if (result === "business") major = "📈 مسار الإدارة والأعمال: مثل التسويق – المالية – الموارد البشرية – ريادة الأعمال";
+    if (result === "art") major = "🎨 المسار الإبداعي: مثل التصميم الجرافيكي – العمارة – الفنون – الإعلام الرقمي";
+    if (result === "social") major = "🌿 المسار الاجتماعي: مثل التربية – علم النفس – الخدمة الاجتماعية";
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = major;
+}
+</script>
 
 </body>
 </html>
